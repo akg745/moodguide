@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FAFAF8;
+    color: #1a1a1a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .fade-in-delay-1 {
+    opacity: 0;
+    animation: fadeIn 0.4s ease-out 0.15s forwards;
+  }
+
+  .fade-in-delay-2 {
+    opacity: 0;
+    animation: fadeIn 0.4s ease-out 0.30s forwards;
+  }
+
+  .fade-in-delay-3 {
+    opacity: 0;
+    animation: fadeIn 0.4s ease-out 0.45s forwards;
+  }
+
+  .fade-in-delay-4 {
+    opacity: 0;
+    animation: fadeIn 0.4s ease-out 0.60s forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Brand title ───────────────────────────────────────────── */
+.title-reveal {
+  opacity: 0;
+  animation: titleReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+@keyframes titleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    letter-spacing: 0.12em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* tag-reveal fires slightly after the title */
+.tag-reveal {
+  opacity: 0;
+  animation: tagReveal 0.5s ease-out 0.45s forwards;
+}
+
+@keyframes tagReveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* Tagline fade */
+.sub-reveal {
+  opacity: 0;
+  animation: tagReveal 0.6s ease-out 0.8s forwards;
+}
+
+/* Scroll indicator dot bounce */
+.scroll-indicator {
+  opacity: 0;
+  animation: tagReveal 0.5s ease-out 1.2s forwards;
+}
+
+.scroll-dot {
+  animation: scrollBounce 1.6s ease-in-out 1.8s infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0);   opacity: 0.9; }
+  50%       { transform: translateY(5px); opacity: 0.3; }
+}
+
+/* ── Ikigai ────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 6px currentColor);  }
+  50%       { filter: drop-shadow(0 0 18px currentColor); }
+}
+
+.ikigai-active {
+  animation: pulse-glow 1.2s ease-in-out 2;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
